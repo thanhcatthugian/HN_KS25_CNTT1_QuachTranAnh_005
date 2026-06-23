@@ -35,6 +35,7 @@ class BookingManager:
             ]
 
     def add_booking(self):
+        print("--- Thêm đặt phòng mới ---")
         while True:
             found = False
             new_id = input("Nhập mã đặt phòng: ").strip().upper()
@@ -106,13 +107,17 @@ class BookingManager:
         )
         print("Thêm đặt phòng thành công!")
     def show_all(self):
+        print("=== Danh sách đặt phòng ===")
+        print("=======================================================================")
         if len(self.bookings)==0:
             print("Danh sách đặt phòng đang rỗng!")
         else:
             print("Mã đặt phòng | Họ tên khách hàng    | Số phòng | Giá phòng một đêm | Số đêm thuê | Phụ phí dịch vụ | Giảm giá | Tổng tiền thuê | Phân loại tiền thuê")
             for i in self.bookings:
                 print(f"{i.id:<12} | {i.customer_name:<20} | {i.room_number:<8} | {i.room_price:<17,} | {i.nights:<11} | {i.service_fee:<15,} | {i.discount:<8,} | {i.total_rent:<14,} | {i.rent_type:<9}")
+        print("=======================================================================")
     def update_booking(self):
+        print("--- Cập nhật đặt phòng ---")
         if len(self.bookings)==0:
             print("Danh sách đặt phòng đang rỗng!")
         else:
@@ -180,6 +185,7 @@ class BookingManager:
                         print("Cập nhật đặt phòng thành công!")
                         break
     def delete_booking(self):
+        print("--- Xóa đặt phòng ---")
         if len(self.bookings)==0:
             print("Danh sách đặt phòng đang rỗng!")
         else:
